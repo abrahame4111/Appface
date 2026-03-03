@@ -17,13 +17,8 @@ const HomePage = () => {
         className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
         data-testid="hero-section"
       >
-        {/* Plain Classy Background */}
-        <div className="absolute inset-0 bg-black">
-          {/* Subtle gradient accent */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-black to-[#0a0a0a]" />
-          {/* Very subtle radial glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#2997FF]/5 rounded-full blur-3xl" />
-        </div>
+        {/* Plain Black with Subtle Noise Texture */}
+        <div className="absolute inset-0 bg-black hero-texture" />
 
         {/* Content */}
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 text-center">
