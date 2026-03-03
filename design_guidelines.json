@@ -1,0 +1,133 @@
+{
+  "design_guidelines": {
+    "project_name": "Appface Technologies Pvt Ltd - Corporate Portfolio",
+    "design_philosophy": {
+      "theme": "Apple Dark Mode",
+      "core_values": [
+        "Innovation",
+        "Precision",
+        "Reliability",
+        "Simplicity"
+      ],
+      "visual_style": "Premium, Minimalist, Dark, Glassmorphism, Bento Grids"
+    },
+    "colors": {
+      "primary_background": "#000000",
+      "secondary_background": "#1C1C1E",
+      "tertiary_background": "#2C2C2E",
+      "text_primary": "#F5F5F7",
+      "text_secondary": "#86868B",
+      "accent_blue": "#2997FF",
+      "accent_purple": "#BF5AF2",
+      "accent_green": "#30D158",
+      "border_subtle": "rgba(255, 255, 255, 0.1)",
+      "glass_background": "rgba(28, 28, 30, 0.65)"
+    },
+    "typography": {
+      "font_family_heading": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+      "font_family_body": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+      "scale": {
+        "h1": "text-6xl md:text-8xl font-semibold tracking-tight",
+        "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-medium",
+        "body": "text-lg leading-relaxed text-[#86868B]"
+      }
+    },
+    "layout_strategy": {
+      "container": "max-w-[1200px] mx-auto px-6 md:px-8",
+      "grid_system": "Bento Grid (Grid with varying col-spans)",
+      "spacing": "Generous (p-12, p-24, p-32)",
+      "sections": [
+        {
+          "name": "Hero",
+          "style": "Centered, massive typography, abstract background, fade-in animation"
+        },
+        {
+          "name": "Services",
+          "style": "Bento Grid Layout. Each service is a card with an icon/image and short text."
+        },
+        {
+          "name": "Mandi Trades Product",
+          "style": "Feature Spotlight. Split layout (Image Left, Text Right) or immersive background."
+        },
+        {
+          "name": "Process",
+          "style": "Step-by-step vertical timeline or horizontal cards."
+        },
+        {
+          "name": "Contact",
+          "style": "Clean form centered on a glass panel."
+        }
+      ]
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-white text-black rounded-full px-8 py-3 font-medium hover:bg-gray-200 transition-colors",
+        "secondary": "bg-[#1C1C1E] text-[#2997FF] rounded-full px-8 py-3 font-medium hover:bg-[#2C2C2E] transition-colors border border-[#2997FF]/20",
+        "link": "text-[#2997FF] hover:underline flex items-center gap-1"
+      },
+      "cards": {
+        "style": "bg-[#1C1C1E] rounded-3xl p-8 border border-white/5 hover:border-white/10 transition-all duration-300 hover:scale-[1.01]",
+        "glass": "backdrop-blur-xl bg-white/5 border border-white/10"
+      },
+      "inputs": {
+        "style": "bg-[#1C1C1E] border-white/10 text-white rounded-xl focus:ring-1 focus:ring-[#2997FF] focus:border-[#2997FF]"
+      }
+    },
+    "assets": {
+      "images": {
+        "hero_bg": "https://images.unsplash.com/photo-1768327239584-e97d004f1830?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "services": {
+          "linux_hpc": "https://images.unsplash.com/photo-1645477704075-cb3d14b349ee?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "ai_enablement": "https://images.unsplash.com/photo-1768327239495-cd6edaeab619?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "cloud_devops": "https://images.unsplash.com/photo-1761743465655-6ddd52938968?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "app_development": "https://images.unsplash.com/photo-1634836023845-eddbfe9937da?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "digital_transformation": "https://images.unsplash.com/photo-1762279389083-abf71f22d338?crop=entropy&cs=srgb&fm=jpg&q=85"
+        },
+        "products": {
+          "mandi_trades": "https://images.unsplash.com/photo-1769604031798-91ebd0b08db3?crop=entropy&cs=srgb&fm=jpg&q=85"
+        },
+        "company": {
+          "team": "https://images.unsplash.com/photo-1758691736975-9f7f643d178e?crop=entropy&cs=srgb&fm=jpg&q=85"
+        }
+      },
+      "icons_library": "lucide-react"
+    },
+    "animations": {
+      "library": "framer-motion",
+      "presets": {
+        "fade_up": {
+          "initial": { "opacity": 0, "y": 20 },
+          "whileInView": { "opacity": 1, "y": 0 },
+          "viewport": { "once": true },
+          "transition": { "duration": 0.6, "ease": "easeOut" }
+        },
+        "stagger_container": {
+          "hidden": { "opacity": 0 },
+          "show": {
+            "opacity": 1,
+            "transition": {
+              "staggerChildren": 0.1
+            }
+          }
+        }
+      }
+    },
+    "accessibility": {
+      "contrast_check": "Ensure text is #F5F5F7 on dark backgrounds. Use #86868B only for secondary text.",
+      "aria_labels": "All interactive elements must have aria-labels.",
+      "focus_states": "Visible focus ring color #2997FF."
+    },
+    "instructions_to_main_agent": [
+      "1. SETUP: Ensure Tailwind config supports the custom Apple palette colors defined above.",
+      "2. HEADER: Create a sticky, glassmorphism header (backdrop-blur-xl).",
+      "3. HERO: Use the abstract background image with an overlay. Text should be centered: 'Innovation. Delivered.' or similar tagline.",
+      "4. SERVICES: Build a Bento Grid. Not all cards should be the same size. Make the 'Digital Transformation' or 'AI' card span 2 cols.",
+      "5. MANDI TRADES: This is a key product. Give it a dedicated section with the farmer image on one side and feature bullets on the other.",
+      "6. VIDEOS: Use placeholder video components (gray rectangles with play buttons) in a grid.",
+      "7. CONTACT: Simple form. Fields: Name, Company, Email, Message. Button: 'Get in Touch'.",
+      "8. FOOTER: Large footer with 'Appface' branding, links, and copyright.",
+      "9. MOTION: Apply fade-in animations to all sections as they scroll into view."
+    ]
+  }
+}
