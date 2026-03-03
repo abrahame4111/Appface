@@ -60,7 +60,7 @@ class ContactSubmissionCreate(BaseModel):
 async def root():
     return {"message": "Appface Technologies API"}
 
-@api_router.post("/status", response_model=StatusCheck)
+@api_router.post("/status", response_model=StatusCheck, status_code=201)
 async def create_status_check(input: StatusCheckCreate):
     status_dict = input.model_dump()
     status_obj = StatusCheck(**status_dict)
@@ -82,7 +82,7 @@ async def get_status_checks():
     return status_checks
 
 # Contact Form Endpoints
-@api_router.post("/contact", response_model=ContactSubmission)
+@api_router.post("/contact", response_model=ContactSubmission, status_code=201)
 async def submit_contact(input: ContactSubmissionCreate):
     """Submit a contact form message"""
     contact_dict = input.model_dump()
