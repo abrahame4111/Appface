@@ -73,7 +73,12 @@ Build a website for Appface Technologies Pvt Ltd IT company designed like apple.
 - Admin dashboard for contact submissions
 - Live chat integration
 
-## Next Tasks
+## Next Tasks (Phase 1 - Pre-deployment)
+1. **Custom Domain**: Configure custom GoDaddy URL
+2. **Email Integration**: Enable email API for contact form notifications
+3. **Remove Branding**: Remove "Made with Emergent" tag (requires platform support)
+
+## Phase 2 (Before deployment)
 1. Replace placeholder video URLs with actual content
 2. Add SEO metadata to all pages
-3. Consider adding Google Analytics
+3. Add Google Analytics integration

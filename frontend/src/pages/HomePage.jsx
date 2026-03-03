@@ -17,14 +17,12 @@ const HomePage = () => {
         className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
         data-testid="hero-section"
       >
-        {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1768327239584-e97d004f1830?crop=entropy&cs=srgb&fm=jpg&q=85')`,
-          }}
-        >
-          <div className="absolute inset-0 hero-overlay" />
+        {/* Plain Classy Background */}
+        <div className="absolute inset-0 bg-black">
+          {/* Subtle gradient accent */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a] via-black to-[#0a0a0a]" />
+          {/* Very subtle radial glow */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#2997FF]/5 rounded-full blur-3xl" />
         </div>
 
         {/* Content */}
