@@ -1,34 +1,181 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Appface Technologies - Apple-inspired Dark Theme */
+
+/* Hero section background overlay */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Sticky header styles */
+.header-glass {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Section transitions */
+.section-fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.App-link {
-    color: #61dafb;
+.section-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Button hover effects */
+.btn-primary {
+  background: #F5F5F7;
+  color: #000000;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #E8E8EA;
+  transform: scale(1.02);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #2997FF;
+  border: 1px solid rgba(41, 151, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(41, 151, 255, 0.1);
+  border-color: rgba(41, 151, 255, 0.5);
+}
+
+/* Card styles */
+.service-card {
+  background: #1C1C1E;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Video placeholder */
+.video-placeholder {
+  background: #1C1C1E;
+  border-radius: 16px;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.video-placeholder:hover {
+  background: #2C2C2E;
+}
+
+/* Form input styles */
+.form-input {
+  background: #1C1C1E;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #F5F5F7;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #2997FF;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.1);
+}
+
+.form-input::placeholder {
+  color: #86868B;
+}
+
+/* Stats counter */
+.stat-number {
+  font-size: 4rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #F5F5F7 0%, #86868B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Timeline line */
+.timeline-line {
+  position: relative;
+}
+
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #2997FF, transparent);
+  transform: translateX(-50%);
+}
+
+/* Engagement card */
+.engagement-card {
+  background: #1C1C1E;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.engagement-card:hover {
+  border-color: #2997FF;
+  background: #2C2C2E;
+}
+
+/* Footer links */
+.footer-link {
+  color: #86868B;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #F5F5F7;
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
 }
