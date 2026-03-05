@@ -4,7 +4,7 @@ const MandiTradesPage = () => {
   return (
     <div data-testid="mandi-page" className="pt-20">
       {/* Hero */}
-      <section className="py-24 md:py-32 bg-black min-h-[70vh] flex items-center">
+      <section className="py-16 md:py-24 bg-black min-h-[100dvh] flex items-center">
         <div className="max-w-[900px] mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

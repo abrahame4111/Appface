@@ -108,7 +108,7 @@ const AboutPage = () => {
   return (
     <div data-testid="about-page" className="pt-20">
       {/* Hero */}
-      <section className="py-24 md:py-32 bg-black min-h-[80vh] flex items-center">
+      <section className="py-16 md:py-24 bg-black min-h-[100dvh] flex items-center">
         <div className="max-w-[1200px] mx-auto px-6 w-full">
           {/* Desktop Layout */}
           <div className="hidden md:flex items-center gap-8">

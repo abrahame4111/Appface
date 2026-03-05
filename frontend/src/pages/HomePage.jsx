@@ -7,7 +7,7 @@ const HomePage = () => {
     <div data-testid="homepage">
       {/* Hero Section */}
       <section
-        className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 md:pt-28"
+        className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden pt-28 pb-8"
         data-testid="hero-section"
       >
         {/* Plain Black with Subtle Noise Texture */}
