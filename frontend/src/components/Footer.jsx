@@ -25,9 +25,10 @@ const Footer = () => {
           >
             <Link to="/">
               <img 
-                src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/9lr4qgu1_Appface%20Logo.svg" 
+                src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/vzeipv3k_Appface%20Logo-01.svg" 
                 alt="Appface" 
-                className="h-12 w-auto mb-4"
+                className="h-14 w-auto mb-4"
+                style={{ filter: 'brightness(0) invert(1)' }}
               />
             </Link>
             <p className="text-[#86868B] mb-4 max-w-md">

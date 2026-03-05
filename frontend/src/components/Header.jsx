@@ -51,9 +51,10 @@ const Header = () => {
               data-testid="logo"
             >
               <img 
-                src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/9lr4qgu1_Appface%20Logo.svg" 
+                src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/vzeipv3k_Appface%20Logo-01.svg" 
                 alt="Appface" 
-                className="h-10 w-auto"
+                className="h-12 w-auto"
+                style={{ filter: 'brightness(0) invert(1)' }}
               />
             </Link>
           </motion.div>
