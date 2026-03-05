@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 
 const MandiTradesPage = () => {
   return (
@@ -26,7 +24,7 @@ const MandiTradesPage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="service-card p-8 text-left max-w-3xl mx-auto mb-10"
+              className="service-card p-8 text-left max-w-3xl mx-auto"
             >
               <p className="text-lg text-[#86868B] leading-relaxed">
                 <strong className="text-[#F5F5F7]">Mandi Trades</strong> is a digital platform designed to streamline agricultural commodity trading operations. 
@@ -35,22 +33,6 @@ const MandiTradesPage = () => {
                 enabling mandi operators, traders, and farmers to digitize workflows, reduce manual errors, and maintain complete audit trails 
                 across the commodity supply chain.
               </p>
-            </motion.div>
-
-            {/* CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <Link
-                to="/contact"
-                className="btn-primary px-8 py-4 rounded-full text-base font-medium inline-flex items-center gap-2"
-                data-testid="mandi-cta"
-              >
-                Learn More
-                <ArrowRight size={18} />
-              </Link>
             </motion.div>
           </motion.div>
         </div>
