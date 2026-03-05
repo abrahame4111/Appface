@@ -72,14 +72,6 @@ const DropdownMenu = ({ item, isOpen, onToggle, onClose }) => {
             transition={{ duration: 0.2 }}
             className="absolute top-full left-0 mt-2 py-2 min-w-[200px] bg-[#1C1C1E]/95 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden z-50 shadow-2xl"
           >
-            <Link
-              to={item.path}
-              onClick={onClose}
-              className="block px-4 py-2 text-sm text-[#F5F5F7] hover:bg-white/10 transition-colors font-medium"
-            >
-              View All {item.label}
-            </Link>
-            <div className="h-px bg-white/10 my-1" />
             {item.dropdown.map((subItem) => (
               <Link
                 key={subItem.label}
