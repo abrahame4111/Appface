@@ -22,13 +22,7 @@ const navItems = [
   { 
     id: "solutions", 
     label: "Solutions", 
-    path: "/solutions",
-    dropdown: [
-      { label: "Stabilize Production", path: "/solutions#stabilize" },
-      { label: "Scale Compute", path: "/solutions#scale" },
-      { label: "Modernize Platforms", path: "/solutions#modernize" },
-      { label: "Enable AI Safely", path: "/solutions#ai" },
-    ]
+    path: "/solutions"
   },
   { 
     id: "mandi", 
