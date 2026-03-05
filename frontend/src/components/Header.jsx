@@ -33,12 +33,7 @@ const navItems = [
   { 
     id: "mandi", 
     label: "Mandi Trades", 
-    path: "/mandi-trades",
-    dropdown: [
-      { label: "Trade Ops Dashboard", path: "/mandi-trades#dashboard" },
-      { label: "Invoicing & Reconciliation", path: "/mandi-trades#invoicing" },
-      { label: "Integrations", path: "/mandi-trades#integrations" },
-    ]
+    path: "/mandi-trades"
   },
   { id: "videos", label: "Videos", path: "/videos" },
   { id: "about", label: "About", path: "/about" },
