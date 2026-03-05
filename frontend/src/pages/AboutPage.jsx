@@ -126,7 +126,6 @@ const AboutPage = () => {
                   transition={{ duration: 0.3 }}
                   className="text-center"
                 >
-                  <p className="text-[#2997FF] text-sm font-medium tracking-widest uppercase mb-4">About Us</p>
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-[#F5F5F7] tracking-tight mb-10" data-testid="about-title">
                     {sections[currentIndex].title}
                   </h1>
