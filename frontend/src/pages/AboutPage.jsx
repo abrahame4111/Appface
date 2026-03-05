@@ -1,189 +1,171 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { CheckCircle, ArrowRight, MapPin, Clock, Award } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle, ArrowRight, ChevronLeft, ChevronRight, Clock, Award, MapPin } from "lucide-react";
 
-const stats = [
-  { value: "10+", label: "Years delivering", icon: Clock },
-  { value: "24/7", label: "Support models", icon: Award },
-  { value: "AI", label: "Production-ready", icon: CheckCircle }
-];
-
-const quickFacts = [
-  "Engineering-first, documentation-heavy",
-  "Security and reliability baked in",
-  "Clean handover: runbooks + SOPs"
-];
-
-const values = [
+const sections = [
   {
-    title: "Engineering Excellence",
-    description: "We prioritize robust, maintainable solutions that stand the test of time."
+    id: "about",
+    title: "About Appface",
+    content: (
+      <>
+        <p className="text-lg md:text-xl text-[#86868B] leading-relaxed mb-8">
+          Appface Technologies Pvt Ltd delivers engineering and support services across Linux infrastructure, 
+          HPC operations, AI enablement, and modern application development. We focus on outcomes: stability, 
+          performance, security, and speed of delivery.
+        </p>
+        <div className="flex items-center gap-3 text-[#86868B]">
+          <MapPin size={20} className="text-[#2997FF]" />
+          <span>Headquarters: Bengaluru, India</span>
+        </div>
+      </>
+    )
   },
   {
-    title: "Transparent Communication",
-    description: "Clear documentation and regular updates keep everyone aligned."
+    id: "stats",
+    title: "By the Numbers",
+    content: (
+      <div className="grid grid-cols-3 gap-8">
+        {[
+          { value: "10+", label: "Years delivering", icon: Clock },
+          { value: "24/7", label: "Support models", icon: Award },
+          { value: "100%", label: "Client retention", icon: CheckCircle }
+        ].map((stat, index) => {
+          const Icon = stat.icon;
+          return (
+            <div key={index} className="text-center">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#2997FF]/10 flex items-center justify-center">
+                <Icon size={24} className="text-[#2997FF]" />
+              </div>
+              <div className="stat-number text-3xl md:text-4xl mb-2">{stat.value}</div>
+              <p className="text-[#86868B] text-sm">{stat.label}</p>
+            </div>
+          );
+        })}
+      </div>
+    )
   },
   {
-    title: "Security First",
-    description: "Security and reliability are foundational, not afterthoughts."
+    id: "facts",
+    title: "Quick Facts",
+    content: (
+      <div className="space-y-4">
+        {[
+          "Engineering-first, documentation-heavy",
+          "Security and reliability baked in",
+          "Clean handover: runbooks + SOPs",
+          "Flexible engagement models"
+        ].map((fact, index) => (
+          <div
+            key={index}
+            className="flex items-center gap-4 p-4 service-card"
+          >
+            <CheckCircle size={22} className="text-[#30D158] flex-shrink-0" />
+            <span className="text-lg text-[#F5F5F7]">{fact}</span>
+          </div>
+        ))}
+      </div>
+    )
   },
   {
-    title: "Results-Driven",
-    description: "We measure success by the outcomes we deliver for your business."
+    id: "values",
+    title: "Our Values",
+    content: (
+      <div className="grid grid-cols-2 gap-4">
+        {[
+          { title: "Engineering Excellence", desc: "Robust, maintainable solutions that stand the test of time." },
+          { title: "Transparent Communication", desc: "Clear documentation and regular updates keep everyone aligned." },
+          { title: "Security First", desc: "Security and reliability are foundational, not afterthoughts." },
+          { title: "Results-Driven", desc: "We measure success by the outcomes we deliver." }
+        ].map((value, index) => (
+          <div key={index} className="service-card p-5">
+            <h4 className="text-base font-semibold text-[#F5F5F7] mb-2">{value.title}</h4>
+            <p className="text-sm text-[#86868B]">{value.desc}</p>
+          </div>
+        ))}
+      </div>
+    )
   }
 ];
 
 const AboutPage = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const goToPrevious = () => {
+    setCurrentIndex((prev) => (prev === 0 ? sections.length - 1 : prev - 1));
+  };
+
+  const goToNext = () => {
+    setCurrentIndex((prev) => (prev === sections.length - 1 ? 0 : prev + 1));
+  };
+
   return (
     <div data-testid="about-page" className="pt-20">
       {/* Hero */}
-      <section className="py-24 md:py-32 bg-black">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <section className="py-24 md:py-32 bg-black min-h-[80vh] flex items-center">
+        <div className="max-w-[1200px] mx-auto px-6 w-full">
+          <div className="flex items-center gap-8">
+            {/* Left Arrow */}
+            <button
+              onClick={goToPrevious}
+              className="flex-shrink-0 w-14 h-14 rounded-full bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#86868B] hover:text-[#F5F5F7] hover:border-[#2997FF]/50 transition-all"
+              data-testid="about-prev"
+              aria-label="Previous section"
+            >
+              <ChevronLeft size={28} />
+            </button>
+
             {/* Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="text-[#2997FF] text-sm font-medium tracking-widest uppercase mb-4">About Us</p>
-              <h1 className="text-5xl md:text-6xl font-semibold text-[#F5F5F7] tracking-tight mb-6" data-testid="about-title">
-                About Appface
-              </h1>
-              <p className="text-lg md:text-xl text-[#86868B] leading-relaxed mb-8">
-                Appface Technologies Pvt Ltd delivers engineering and support services across Linux infrastructure, 
-                HPC operations, AI enablement, and modern application development. We focus on outcomes: stability, 
-                performance, security, and speed of delivery.
-              </p>
-
-              {/* Location */}
-              <div className="flex items-center gap-3 text-[#86868B]">
-                <MapPin size={20} className="text-[#2997FF]" />
-                <span>Headquarters: Bengaluru, India</span>
-              </div>
-            </motion.div>
-
-            {/* Image */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="relative"
-            >
-              <div className="relative rounded-3xl overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1758691736975-9f7f643d178e?crop=entropy&cs=srgb&fm=jpg&q=85"
-                  alt="Appface Team"
-                  className="w-full h-[450px] object-cover"
-                  data-testid="about-image"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="py-20 bg-[#1C1C1E]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {stats.map((stat, index) => {
-              const Icon = stat.icon;
-              return (
+            <div className="flex-1 min-w-0">
+              <AnimatePresence mode="wait">
                 <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  key={currentIndex}
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -50 }}
+                  transition={{ duration: 0.3 }}
                   className="text-center"
-                  data-testid={`stat-${index}`}
                 >
-                  <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#2997FF]/10 flex items-center justify-center">
-                    <Icon size={28} className="text-[#2997FF]" />
+                  <p className="text-[#2997FF] text-sm font-medium tracking-widest uppercase mb-4">About Us</p>
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-[#F5F5F7] tracking-tight mb-10" data-testid="about-title">
+                    {sections[currentIndex].title}
+                  </h1>
+                  <div className="max-w-3xl mx-auto">
+                    {sections[currentIndex].content}
                   </div>
-                  <div className="stat-number text-4xl md:text-5xl mb-2">{stat.value}</div>
-                  <p className="text-[#86868B]">{stat.label}</p>
                 </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              </AnimatePresence>
 
-      {/* Quick Facts */}
-      <section className="py-24 md:py-32 bg-black">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-semibold text-[#F5F5F7] tracking-tight mb-4">
-              Quick facts
-            </h2>
-          </motion.div>
+              {/* Dots Indicator */}
+              <div className="flex items-center justify-center gap-2 mt-12">
+                {sections.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentIndex(index)}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      index === currentIndex ? "bg-[#2997FF] w-6" : "bg-[#86868B]/50 hover:bg-[#86868B]"
+                    }`}
+                    aria-label={`Go to section ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
 
-          <div className="max-w-2xl mx-auto">
-            {quickFacts.map((fact, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="flex items-center gap-4 p-6 service-card mb-4"
-                data-testid={`fact-${index}`}
-              >
-                <CheckCircle size={24} className="text-[#30D158] flex-shrink-0" />
-                <span className="text-lg text-[#F5F5F7]">{fact}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Our Values */}
-      <section className="py-24 md:py-32 bg-[#1C1C1E]">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-semibold text-[#F5F5F7] tracking-tight mb-4">
-              Our values
-            </h2>
-            <p className="text-lg text-[#86868B] max-w-2xl mx-auto">
-              The principles that guide how we work with our clients.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {values.map((value, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="service-card p-8"
-              >
-                <h3 className="text-xl font-semibold text-[#F5F5F7] mb-3">{value.title}</h3>
-                <p className="text-[#86868B]">{value.description}</p>
-              </motion.div>
-            ))}
+            {/* Right Arrow */}
+            <button
+              onClick={goToNext}
+              className="flex-shrink-0 w-14 h-14 rounded-full bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#86868B] hover:text-[#F5F5F7] hover:border-[#2997FF]/50 transition-all"
+              data-testid="about-next"
+              aria-label="Next section"
+            >
+              <ChevronRight size={28} />
+            </button>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-24 md:py-32 bg-black">
+      <section className="py-24 md:py-32 bg-[#1C1C1E]">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
