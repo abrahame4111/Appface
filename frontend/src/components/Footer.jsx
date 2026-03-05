@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import AppfaceLogo from "@/components/AppfaceLogo";
 
 const footerLinks = [
   { label: "Services", path: "/services" },
@@ -24,11 +25,7 @@ const Footer = () => {
             className="lg:col-span-2"
           >
             <Link to="/">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/vzeipv3k_Appface%20Logo-01.svg" 
-                alt="Appface" 
-                className="h-24 w-auto mb-4"
-              />
+              <AppfaceLogo className="h-20 w-auto mb-4" />
             </Link>
             <p className="text-[#86868B] mb-4 max-w-md">
               Engineering and support services across Linux infrastructure, HPC operations, AI enablement, 

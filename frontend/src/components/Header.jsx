@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import AppfaceLogo from "@/components/AppfaceLogo";
 
 const navItems = [
   { id: "home", label: "Home", path: "/" },
@@ -50,11 +51,7 @@ const Header = () => {
               className="flex items-center gap-2"
               data-testid="logo"
             >
-              <img 
-                src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/vzeipv3k_Appface%20Logo-01.svg" 
-                alt="Appface" 
-                className="h-24 w-auto"
-              />
+              <AppfaceLogo className="h-24 w-auto" />
             </Link>
           </motion.div>
 
