@@ -110,10 +110,17 @@ const SolutionsPage = () => {
 
   const goToPrevious = () => {
     setCurrentIndex((prev) => (prev === 0 ? sections.length - 1 : prev - 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goToNext = () => {
     setCurrentIndex((prev) => (prev === sections.length - 1 ? 0 : prev + 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleDotClick = (index) => {
+    setCurrentIndex(index);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -158,7 +165,7 @@ const SolutionsPage = () => {
                 {sections.map((_, index) => (
                   <button
                     key={index}
-                    onClick={() => setCurrentIndex(index)}
+                    onClick={() => handleDotClick(index)}
                     className={`w-2 h-2 rounded-full transition-all ${
                       index === currentIndex ? "bg-[#2997FF] w-6" : "bg-[#86868B]/50 hover:bg-[#86868B]"
                     }`}
@@ -215,7 +222,7 @@ const SolutionsPage = () => {
                 {sections.map((_, index) => (
                   <button
                     key={index}
-                    onClick={() => setCurrentIndex(index)}
+                    onClick={() => handleDotClick(index)}
                     className={`w-2 h-2 rounded-full transition-all ${
                       index === currentIndex ? "bg-[#2997FF] w-4" : "bg-[#86868B]/50"
                     }`}

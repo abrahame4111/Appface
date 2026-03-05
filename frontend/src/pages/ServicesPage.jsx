@@ -71,10 +71,17 @@ const ServicesPage = () => {
 
   const goToPrevious = () => {
     setCurrentIndex((prev) => (prev === 0 ? services.length - 1 : prev - 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goToNext = () => {
     setCurrentIndex((prev) => (prev === services.length - 1 ? 0 : prev + 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleDotClick = (index) => {
+    setCurrentIndex(index);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const currentService = services[currentIndex];
@@ -148,7 +155,7 @@ const ServicesPage = () => {
                 {services.map((service, index) => (
                   <button
                     key={index}
-                    onClick={() => setCurrentIndex(index)}
+                    onClick={() => handleDotClick(index)}
                     className={`w-2 h-2 rounded-full transition-all ${
                       index === currentIndex ? "w-6" : "hover:bg-[#86868B]"
                     }`}
@@ -234,7 +241,7 @@ const ServicesPage = () => {
                 {services.map((service, index) => (
                   <button
                     key={index}
-                    onClick={() => setCurrentIndex(index)}
+                    onClick={() => handleDotClick(index)}
                     className={`w-2 h-2 rounded-full transition-all ${
                       index === currentIndex ? "w-4" : ""
                     }`}
