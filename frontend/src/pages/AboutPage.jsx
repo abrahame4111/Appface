@@ -25,7 +25,7 @@ const sections = [
     id: "stats",
     title: "By the Numbers",
     content: (
-      <div className="grid grid-cols-3 gap-8">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-8">
         {[
           { value: "10+", label: "Years delivering", icon: Clock },
           { value: "24/7", label: "Support models", icon: Award },
@@ -34,11 +34,11 @@ const sections = [
           const Icon = stat.icon;
           return (
             <div key={index} className="text-center">
-              <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#2997FF]/10 flex items-center justify-center">
-                <Icon size={24} className="text-[#2997FF]" />
+              <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 mx-auto mb-2 sm:mb-3 md:mb-4 rounded-lg sm:rounded-xl md:rounded-2xl bg-[#2997FF]/10 flex items-center justify-center">
+                <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-[#2997FF]" />
               </div>
-              <div className="stat-number text-3xl md:text-4xl mb-2">{stat.value}</div>
-              <p className="text-[#86868B] text-sm">{stat.label}</p>
+              <div className="stat-number text-base sm:text-lg md:text-4xl mb-1 md:mb-2">{stat.value}</div>
+              <p className="text-[#86868B] text-[10px] sm:text-xs md:text-sm leading-tight">{stat.label}</p>
             </div>
           );
         })}
