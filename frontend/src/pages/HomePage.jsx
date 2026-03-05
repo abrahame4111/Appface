@@ -47,22 +47,13 @@ const HomePage = () => {
             data-testid="hero-subtitle"
           >
             <p className="mb-4">
-              <strong className="text-[#F5F5F7]">Appface Technologies Pvt Ltd</strong> is an engineering services company based in Bengaluru, 
-              specializing in enterprise infrastructure, high-performance computing, and AI systems. We partner with organizations 
-              to build, stabilize, and modernize their technology stack — delivering production-grade solutions with a focus on 
-              reliability, security, and clean documentation.
+              <strong className="text-[#F5F5F7]">Appface Technologies Pvt. Ltd.</strong> is a Bangalore-based technology company specializing in building powerful digital products for businesses across industries. Founded in 2011, Appface focuses on delivering high-quality software solutions that help organizations transform their ideas into scalable, real-world applications.
             </p>
             <p className="mb-4">
-              Our expertise spans <strong className="text-[#F5F5F7]">Linux administration</strong> (Ubuntu/RHEL hardening, patching, monitoring), 
-              <strong className="text-[#F5F5F7]"> HPC operations</strong> (Slurm schedulers, MPI stacks, performance tuning), 
-              <strong className="text-[#F5F5F7]"> AI enablement</strong> (MLOps, model deployment, RAG systems, data pipelines), and 
-              <strong className="text-[#F5F5F7]"> digital transformation</strong> (cloud migration, DevOps automation, API-first architectures).
+              Our core expertise lies in <strong className="text-[#F5F5F7]">mobile app development</strong>, <strong className="text-[#F5F5F7]">web platforms</strong>, <strong className="text-[#F5F5F7]">cloud-based systems</strong>, and <strong className="text-[#F5F5F7]">custom enterprise software</strong>. We work with startups, growing companies, and established enterprises to design and develop technology that is reliable, intuitive, and built for long-term growth. From concept and strategy to development, deployment, and ongoing support, our team partners closely with clients at every stage of the product lifecycle.
             </p>
             <p>
-              Whether you need ongoing support with defined SLAs, a fixed-scope project delivery, or an architecture audit with 
-              a modernization roadmap — we offer flexible engagement models tailored to your needs. Our engineering-first approach 
-              ensures every engagement ends with comprehensive runbooks, SOPs, and a clean handover so your team can operate 
-              independently with confidence.
+              At Appface, we believe great technology should solve real problems. Our development approach combines user-centered design, modern engineering practices, and scalable architecture to create products that perform seamlessly and deliver meaningful value. Whether it's a mobile application, a complex backend system, or an integrated digital platform, we focus on building solutions that are secure, efficient, and future-ready.
             </p>
           </motion.div>
 
