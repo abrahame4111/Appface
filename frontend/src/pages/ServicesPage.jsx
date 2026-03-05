@@ -1,6 +1,7 @@
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Terminal, Cpu, Brain, Building2, Smartphone, Cloud, ArrowRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Terminal, Cpu, Brain, Building2, Smartphone, Cloud, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const services = [
   {
@@ -53,84 +54,122 @@ const services = [
   }
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-};
-
 const ServicesPage = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const location = useLocation();
+
+  // Handle hash navigation from dropdown
+  useEffect(() => {
+    const hash = location.hash.replace('#', '');
+    if (hash) {
+      const index = services.findIndex(s => s.id === hash);
+      if (index !== -1) {
+        setCurrentIndex(index);
+      }
+    }
+  }, [location.hash]);
+
+  const goToPrevious = () => {
+    setCurrentIndex((prev) => (prev === 0 ? services.length - 1 : prev - 1));
+  };
+
+  const goToNext = () => {
+    setCurrentIndex((prev) => (prev === services.length - 1 ? 0 : prev + 1));
+  };
+
+  const currentService = services[currentIndex];
+  const Icon = currentService.icon;
+
   return (
     <div data-testid="services-page" className="pt-20">
-      {/* Hero */}
-      <section className="py-24 md:py-32 bg-black">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <p className="text-[#2997FF] text-sm font-medium tracking-widest uppercase mb-4">Services</p>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold text-[#F5F5F7] tracking-tight mb-6" data-testid="services-title">
-              What we deliver
-            </h1>
-            <p className="text-lg md:text-xl text-[#86868B] max-w-3xl mx-auto">
-              Modular engagement options — ongoing support, project delivery, or capability-building.
-            </p>
-          </motion.div>
+      {/* Main Content */}
+      <section className="py-24 md:py-32 bg-black min-h-[80vh] flex items-center">
+        <div className="max-w-[1200px] mx-auto px-6 w-full">
+          <div className="flex items-center gap-8">
+            {/* Left Arrow */}
+            <button
+              onClick={goToPrevious}
+              className="flex-shrink-0 w-14 h-14 rounded-full bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#86868B] hover:text-[#F5F5F7] hover:border-[#2997FF]/50 transition-all"
+              data-testid="services-prev"
+              aria-label="Previous service"
+            >
+              <ChevronLeft size={28} />
+            </button>
 
-          {/* Services Grid */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-1 md:grid-cols-2 gap-8"
-            data-testid="services-grid"
-          >
-            {services.map((service) => {
-              const Icon = service.icon;
-              return (
+            {/* Content */}
+            <div className="flex-1 min-w-0">
+              <AnimatePresence mode="wait">
                 <motion.div
-                  key={service.id}
-                  variants={itemVariants}
-                  className="service-card p-8"
-                  data-testid={`service-card-${service.id}`}
+                  key={currentIndex}
+                  initial={{ opacity: 0, x: 50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -50 }}
+                  transition={{ duration: 0.3 }}
+                  className="text-center"
                 >
+                  {/* Icon */}
                   <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6"
-                    style={{ backgroundColor: `${service.color}20` }}
+                    className="w-20 h-20 mx-auto rounded-3xl flex items-center justify-center mb-6"
+                    style={{ backgroundColor: `${currentService.color}20` }}
                   >
-                    <Icon size={28} style={{ color: service.color }} />
+                    <Icon size={40} style={{ color: currentService.color }} />
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-semibold text-[#F5F5F7] mb-4">
-                    {service.title}
-                  </h3>
-                  <p className="text-[#86868B] mb-6 leading-relaxed">
-                    {service.description}
+
+                  {/* Title */}
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold text-[#F5F5F7] tracking-tight mb-6" data-testid="services-title">
+                    {currentService.title}
+                  </h1>
+
+                  {/* Description */}
+                  <p className="text-lg md:text-xl text-[#86868B] max-w-2xl mx-auto mb-10 leading-relaxed">
+                    {currentService.description}
                   </p>
-                  <ul className="space-y-3">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-[#86868B]">
-                        <div
-                          className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0"
-                          style={{ backgroundColor: service.color }}
-                        />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
+
+                  {/* Features */}
+                  <div className="flex justify-center">
+                    <div className="flex flex-col gap-3 text-left">
+                      {currentService.features.map((feature, idx) => (
+                        <div key={idx} className="flex items-center gap-3 text-[#86868B]">
+                          <div
+                            className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: currentService.color }}
+                          />
+                          <span>{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </motion.div>
-              );
-            })}
-          </motion.div>
+              </AnimatePresence>
+
+              {/* Dots Indicator */}
+              <div className="flex items-center justify-center gap-2 mt-12">
+                {services.map((service, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentIndex(index)}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      index === currentIndex ? "w-6" : "hover:bg-[#86868B]"
+                    }`}
+                    style={{
+                      backgroundColor: index === currentIndex ? services[index].color : 'rgba(134, 134, 139, 0.5)'
+                    }}
+                    aria-label={`Go to ${service.title}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Right Arrow */}
+            <button
+              onClick={goToNext}
+              className="flex-shrink-0 w-14 h-14 rounded-full bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#86868B] hover:text-[#F5F5F7] hover:border-[#2997FF]/50 transition-all"
+              data-testid="services-next"
+              aria-label="Next service"
+            >
+              <ChevronRight size={28} />
+            </button>
+          </div>
         </div>
       </section>
 
