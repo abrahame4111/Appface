@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Play, ExternalLink, FileText, Newspaper } from "lucide-react";
+import { Play, ExternalLink, Newspaper } from "lucide-react";
 
 const videos = [
   {
@@ -22,28 +22,28 @@ const pressCoverage = [
     title: "Mandi Trades: Sowing the seeds of genuine profit",
     source: "Livemint",
     url: "https://www.livemint.com/Companies/yW1LDUCfWZDnnGYAPj1ddJ/Mandi-Trades-Sowing-the-seeds-of-genuine-profit.html",
-    type: "article"
+    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80"
   },
   {
     id: "press-2",
-    title: "We are harnessing power of all the latest technology trends in Mandi Trades app",
+    title: "Harnessing power of latest technology trends in Mandi Trades",
     source: "Economic Times",
     url: "https://economictimes.indiatimes.com/we-are-harnessing-power-of-all-the-latest-technology-trends-in-mandi-trades-app/changemakersshow/48655080.cms",
-    type: "article"
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80"
   },
   {
     id: "press-3",
     title: "An app that helps farmers cut the middleman out",
     source: "Livemint",
     url: "https://www.livemint.com/Consumer/nQLEyDHTQvkVAodbfA6B9L/An-app-that-helps-farmers-cut-the-middleman-out.html",
-    type: "article"
+    image: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&q=80"
   },
   {
     id: "press-4",
     title: "Mandi Trades - Official Documentation",
     source: "Data.gov.in",
     url: "https://www.data.gov.in/sites/default/files/MandiTrades.pdf",
-    type: "pdf"
+    image: "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=600&q=80"
   },
 ];
 
@@ -138,7 +138,7 @@ const VideosPage = () => {
             Read about Mandi Trades in leading publications and official documentation.
           </motion.p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {pressCoverage.map((item, index) => (
               <motion.a
                 key={item.id}
@@ -149,26 +149,30 @@ const VideosPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="service-card p-6 flex items-start gap-4 group hover:border-[#2997FF]/50 transition-all"
+                className="group relative overflow-hidden rounded-2xl aspect-[4/3]"
                 data-testid={`press-${item.id}`}
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                  item.type === 'pdf' ? 'bg-[#FF375F]/20' : 'bg-[#2997FF]/20'
-                }`}>
-                  {item.type === 'pdf' ? (
-                    <FileText size={24} className="text-[#FF375F]" />
-                  ) : (
-                    <Newspaper size={24} className="text-[#2997FF]" />
-                  )}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-semibold text-[#F5F5F7] mb-1 group-hover:text-[#2997FF] transition-colors line-clamp-2">
+                {/* Image */}
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                
+                {/* Content */}
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="px-3 py-1 bg-[#2997FF] text-white text-xs font-medium rounded-full">
+                      {item.source}
+                    </span>
+                    <ExternalLink size={14} className="text-white/70 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-white line-clamp-2 group-hover:text-[#2997FF] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#86868B] flex items-center gap-2">
-                    {item.source}
-                    <ExternalLink size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </p>
                 </div>
               </motion.a>
             ))}
