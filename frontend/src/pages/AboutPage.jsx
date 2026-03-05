@@ -103,7 +103,8 @@ const AboutPage = () => {
       {/* Hero */}
       <section className="py-24 md:py-32 bg-black min-h-[80vh] flex items-center">
         <div className="max-w-[1200px] mx-auto px-6 w-full">
-          <div className="flex items-center gap-8">
+          {/* Desktop Layout */}
+          <div className="hidden md:flex items-center gap-8">
             {/* Left Arrow */}
             <button
               onClick={goToPrevious}
@@ -158,6 +159,61 @@ const AboutPage = () => {
             >
               <ChevronRight size={28} />
             </button>
+          </div>
+
+          {/* Mobile Layout */}
+          <div className="md:hidden">
+            {/* Content */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentIndex}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="text-center min-h-[300px]"
+              >
+                <h1 className="text-2xl font-semibold text-[#F5F5F7] tracking-tight mb-8">
+                  {sections[currentIndex].title}
+                </h1>
+                <div className="max-w-full">
+                  {sections[currentIndex].content}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Navigation */}
+            <div className="flex items-center justify-center gap-6 mt-10">
+              <button
+                onClick={goToPrevious}
+                className="w-12 h-12 rounded-full bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#86868B] active:text-[#F5F5F7] active:border-[#2997FF]/50 transition-all"
+                aria-label="Previous section"
+              >
+                <ChevronLeft size={24} />
+              </button>
+
+              {/* Dots */}
+              <div className="flex items-center gap-2">
+                {sections.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentIndex(index)}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      index === currentIndex ? "bg-[#2997FF] w-4" : "bg-[#86868B]/50"
+                    }`}
+                    aria-label={`Go to section ${index + 1}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={goToNext}
+                className="w-12 h-12 rounded-full bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#86868B] active:text-[#F5F5F7] active:border-[#2997FF]/50 transition-all"
+                aria-label="Next section"
+              >
+                <ChevronRight size={24} />
+              </button>
+            </div>
           </div>
         </div>
       </section>

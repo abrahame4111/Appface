@@ -85,7 +85,8 @@ const ServicesPage = () => {
       {/* Main Content */}
       <section className="py-24 md:py-32 bg-black min-h-[80vh] flex items-center">
         <div className="max-w-[1200px] mx-auto px-6 w-full">
-          <div className="flex items-center gap-8">
+          {/* Desktop Layout */}
+          <div className="hidden md:flex items-center gap-8">
             {/* Left Arrow */}
             <button
               onClick={goToPrevious}
@@ -169,6 +170,90 @@ const ServicesPage = () => {
             >
               <ChevronRight size={28} />
             </button>
+          </div>
+
+          {/* Mobile Layout */}
+          <div className="md:hidden">
+            {/* Content */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentIndex}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="text-center min-h-[400px]"
+              >
+                {/* Icon */}
+                <div
+                  className="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-5"
+                  style={{ backgroundColor: `${currentService.color}20` }}
+                >
+                  <Icon size={32} style={{ color: currentService.color }} />
+                </div>
+
+                {/* Title */}
+                <h1 className="text-3xl font-semibold text-[#F5F5F7] tracking-tight mb-4">
+                  {currentService.title}
+                </h1>
+
+                {/* Description */}
+                <p className="text-base text-[#86868B] mb-6 leading-relaxed">
+                  {currentService.description}
+                </p>
+
+                {/* Features */}
+                <div className="flex justify-center mb-8">
+                  <div className="flex flex-col gap-2 text-left">
+                    {currentService.features.map((feature, idx) => (
+                      <div key={idx} className="flex items-center gap-3 text-sm text-[#86868B]">
+                        <div
+                          className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                          style={{ backgroundColor: currentService.color }}
+                        />
+                        <span>{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Navigation */}
+            <div className="flex items-center justify-center gap-6 mt-8">
+              <button
+                onClick={goToPrevious}
+                className="w-12 h-12 rounded-full bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#86868B] active:text-[#F5F5F7] active:border-[#2997FF]/50 transition-all"
+                aria-label="Previous service"
+              >
+                <ChevronLeft size={24} />
+              </button>
+
+              {/* Dots */}
+              <div className="flex items-center gap-2">
+                {services.map((service, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentIndex(index)}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      index === currentIndex ? "w-4" : ""
+                    }`}
+                    style={{
+                      backgroundColor: index === currentIndex ? services[index].color : 'rgba(134, 134, 139, 0.5)'
+                    }}
+                    aria-label={`Go to ${service.title}`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={goToNext}
+                className="w-12 h-12 rounded-full bg-[#1C1C1E] border border-white/10 flex items-center justify-center text-[#86868B] active:text-[#F5F5F7] active:border-[#2997FF]/50 transition-all"
+                aria-label="Next service"
+              >
+                <ChevronRight size={24} />
+              </button>
+            </div>
           </div>
         </div>
       </section>
