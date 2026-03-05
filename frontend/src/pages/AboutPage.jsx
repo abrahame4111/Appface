@@ -49,19 +49,16 @@ const sections = [
     id: "facts",
     title: "Quick Facts",
     content: (
-      <div className="space-y-4">
+      <div className="flex flex-col items-center gap-4">
         {[
           "Engineering-first, documentation-heavy",
           "Security and reliability baked in",
           "Clean handover: runbooks + SOPs",
           "Flexible engagement models"
         ].map((fact, index) => (
-          <div
-            key={index}
-            className="flex items-center gap-4 p-4 service-card"
-          >
-            <CheckCircle size={22} className="text-[#30D158] flex-shrink-0" />
-            <span className="text-lg text-[#F5F5F7]">{fact}</span>
+          <div key={index} className="flex items-center gap-3 text-lg text-[#86868B]">
+            <div className="w-1.5 h-1.5 rounded-full bg-[#2997FF]" />
+            <span>{fact}</span>
           </div>
         ))}
       </div>
