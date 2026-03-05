@@ -50,7 +50,11 @@ const Header = () => {
               className="flex items-center gap-2"
               data-testid="logo"
             >
-              <span className="text-2xl font-semibold text-[#F5F5F7]">Appface</span>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/9lr4qgu1_Appface%20Logo.svg" 
+                alt="Appface" 
+                className="h-10 w-auto"
+              />
             </Link>
           </motion.div>
 

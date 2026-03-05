@@ -24,7 +24,11 @@ const Footer = () => {
             className="lg:col-span-2"
           >
             <Link to="/">
-              <h3 className="text-3xl font-semibold text-[#F5F5F7] mb-4">Appface</h3>
+              <img 
+                src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/9lr4qgu1_Appface%20Logo.svg" 
+                alt="Appface" 
+                className="h-12 w-auto mb-4"
+              />
             </Link>
             <p className="text-[#86868B] mb-4 max-w-md">
               Engineering and support services across Linux infrastructure, HPC operations, AI enablement, 
