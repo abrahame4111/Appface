@@ -70,27 +70,6 @@ const HomePage = () => {
               View Services
             </Link>
           </motion.div>
-
-          {/* Feature Badges */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-6 mt-16"
-            data-testid="hero-badges"
-          >
-            {["Production-grade delivery", "Security & reliability focus", "Fast execution, clean documentation"].map(
-              (badge, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-2 text-sm text-[#86868B]"
-                >
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#30D158]" />
-                  {badge}
-                </div>
-              )
-            )}
-          </motion.div>
         </div>
 
         {/* Scroll Indicator */}
