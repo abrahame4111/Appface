@@ -37,7 +37,7 @@ const Header = () => {
         isScrolled ? "header-glass" : "bg-black/80 backdrop-blur-md"
       }`}
     >
-      <nav className="max-w-[1200px] mx-auto px-6 py-4">
+      <nav className="max-w-[1200px] mx-auto px-6 py-2">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <motion.div
@@ -53,7 +53,7 @@ const Header = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_appface-preview/artifacts/vzeipv3k_Appface%20Logo-01.svg" 
                 alt="Appface" 
-                className="h-20 w-auto"
+                className="h-24 w-auto"
               />
             </Link>
           </motion.div>
