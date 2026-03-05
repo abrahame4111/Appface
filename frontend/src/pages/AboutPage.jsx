@@ -34,7 +34,7 @@ const sections = [
           const Icon = stat.icon;
           return (
             <div key={index} className="text-center">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 mx-auto mb-4 sm:mb-5 md:mb-6 rounded-lg sm:rounded-xl md:rounded-2xl bg-[#2997FF]/10 flex items-center justify-center">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 mx-auto mb-4 sm:mb-5 md:mb-8 lg:mb-10 rounded-lg sm:rounded-xl md:rounded-2xl bg-[#2997FF]/10 flex items-center justify-center">
                 <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-[#2997FF]" />
               </div>
               <div className="stat-number text-base sm:text-lg md:text-4xl mb-1 md:mb-2">{stat.value}</div>
