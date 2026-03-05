@@ -49,7 +49,7 @@ const sections = [
     id: "facts",
     title: "Quick Facts",
     content: (
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col gap-4 text-left">
         {[
           "Engineering-first, documentation-heavy",
           "Security and reliability baked in",
@@ -57,7 +57,7 @@ const sections = [
           "Flexible engagement models"
         ].map((fact, index) => (
           <div key={index} className="flex items-center gap-3 text-lg text-[#86868B]">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#2997FF]" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#2997FF] flex-shrink-0" />
             <span>{fact}</span>
           </div>
         ))}
