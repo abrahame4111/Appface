@@ -81,7 +81,7 @@ const DropdownMenu = ({ item, isOpen, onToggle, onClose }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 mt-2 py-2 min-w-[200px] glass rounded-xl overflow-hidden z-50"
+            className="absolute top-full left-0 mt-2 py-2 min-w-[200px] bg-[#1C1C1E]/95 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden z-50 shadow-2xl"
           >
             <Link
               to={item.path}
