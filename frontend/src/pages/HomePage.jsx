@@ -15,17 +15,6 @@ const HomePage = () => {
 
         {/* Content */}
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 text-center">
-          {/* Tagline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-[#2997FF] text-sm md:text-base font-medium tracking-widest uppercase mb-6"
-            data-testid="hero-tagline"
-          >
-            AI • HPC • Linux • Cloud • Digital Transformation
-          </motion.p>
-
           {/* Main Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
