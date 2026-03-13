@@ -22,8 +22,18 @@ db = client[os.environ['DB_NAME']]
 # Create the main app without a prefix
 app = FastAPI()
 
+# Health check endpoint for deployment (root level)
+@app.get("/health")
+async def health_check():
+    return {"status": "healthy"}
+
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
+
+# Health check endpoint on API router as well
+@api_router.get("/health")
+async def api_health_check():
+    return {"status": "healthy"}
 
 
 # Define Models
