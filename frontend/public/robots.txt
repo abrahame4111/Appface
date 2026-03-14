@@ -1,0 +1,11 @@
+# Robots.txt for Appface Technologies
+# https://appface.in
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://appface.in/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
