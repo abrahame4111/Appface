@@ -10,6 +10,7 @@ import MandiTradesPage from "@/pages/MandiTradesPage";
 import VideosPage from "@/pages/VideosPage";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
+import AdvisoryPage from "@/pages/AdvisoryPage";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
             <Route path="/videos" element={<VideosPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/advisory" element={<AdvisoryPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

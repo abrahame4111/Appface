@@ -17,6 +17,7 @@ const navItems = [
       { label: "Digital Transformation", path: "/services#digital" },
       { label: "App Development", path: "/services#app" },
       { label: "Cloud & DevOps", path: "/services#cloud" },
+      { label: "Strategic Advisory", path: "/advisory", highlight: true },
     ]
   },
   { 
@@ -29,6 +30,7 @@ const navItems = [
     label: "Mandi Trades", 
     path: "/mandi-trades"
   },
+  { id: "advisory", label: "Advisory", path: "/advisory" },
   { id: "videos", label: "Videos", path: "/videos" },
   { id: "about", label: "About", path: "/about" },
   { id: "contact", label: "Contact", path: "/contact" },
@@ -77,7 +79,11 @@ const DropdownMenu = ({ item, isOpen, onToggle, onClose }) => {
                 key={subItem.label}
                 to={subItem.path}
                 onClick={onClose}
-                className="block px-4 py-2 text-sm text-[#86868B] hover:text-[#F5F5F7] hover:bg-white/10 transition-colors"
+                className={`block px-4 py-2 text-sm transition-colors ${
+                  subItem.highlight 
+                    ? "text-[#2997FF] hover:text-[#F5F5F7] hover:bg-white/10 border-t border-white/10 mt-1 pt-3" 
+                    : "text-[#86868B] hover:text-[#F5F5F7] hover:bg-white/10"
+                }`}
               >
                 {subItem.label}
               </Link>
