@@ -212,8 +212,8 @@ const ContactPage = () => {
                   <div className="flex items-start gap-4">
                     <Mail size={20} className="text-[#2997FF] mt-1 flex-shrink-0" />
                     <div>
-                      <a href="mailto:contact@appface.in" className="text-[#2997FF] hover:underline">
-                        contact@appface.in
+                      <a href="mailto:ceo@appface.in" className="text-[#2997FF] hover:underline">
+                        ceo@appface.in
                       </a>
                     </div>
                   </div>
