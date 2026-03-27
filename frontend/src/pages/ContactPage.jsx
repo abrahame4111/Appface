@@ -1,5 +1,11 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Calendar, FileText, Search, Users, Mail, MapPin, Building } from "lucide-react";
+import { Send, Calendar, FileText, Search, Users, Mail, MapPin, Building } from "lucide-react";
+import { toast } from "sonner";
+import axios from "axios";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const engagementOptions = [
   {
@@ -25,6 +31,41 @@ const engagementOptions = [
 ];
 
 const ContactPage = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    message: ""
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (!formData.name || !formData.email || !formData.message) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    try {
+      await axios.post(`${API}/contact`, formData);
+      toast.success("Message sent successfully! We'll get back to you soon.");
+      setFormData({ name: "", email: "", company: "", message: "" });
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div data-testid="contact-page" className="pt-20">
       {/* Hero */}
@@ -46,11 +87,111 @@ const ContactPage = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-            {/* Left - Contact Info */}
+            {/* Left - Form */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
+            >
+              <form onSubmit={handleSubmit} className="glass rounded-3xl p-8" data-testid="contact-form">
+                <h2 className="text-2xl font-semibold text-[#F5F5F7] mb-6">Send us a message</h2>
+                <div className="space-y-6">
+                  {/* Name */}
+                  <div>
+                    <label className="block text-sm font-medium text-[#F5F5F7] mb-2">
+                      Name <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your name"
+                      className="w-full form-input px-4 py-3"
+                      required
+                      data-testid="contact-name"
+                    />
+                  </div>
+
+                  {/* Email */}
+                  <div>
+                    <label className="block text-sm font-medium text-[#F5F5F7] mb-2">
+                      Email <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="you@company.com"
+                      className="w-full form-input px-4 py-3"
+                      required
+                      data-testid="contact-email"
+                    />
+                  </div>
+
+                  {/* Company */}
+                  <div>
+                    <label className="block text-sm font-medium text-[#F5F5F7] mb-2">
+                      Company
+                    </label>
+                    <input
+                      type="text"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      placeholder="Your company name"
+                      className="w-full form-input px-4 py-3"
+                      data-testid="contact-company"
+                    />
+                  </div>
+
+                  {/* Message */}
+                  <div>
+                    <label className="block text-sm font-medium text-[#F5F5F7] mb-2">
+                      Message <span className="text-red-500">*</span>
+                    </label>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Tell us what you need..."
+                      rows={5}
+                      className="w-full form-input px-4 py-3 resize-none"
+                      required
+                      data-testid="contact-message"
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full btn-primary px-8 py-4 rounded-full text-base font-medium flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    data-testid="contact-submit"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <div className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Get in Touch
+                        <Send size={18} />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+
+            {/* Right - Info */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="space-y-8"
             >
               {/* Contact Info */}
               <div className="service-card p-8">
@@ -78,14 +219,7 @@ const ContactPage = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
 
-            {/* Right - Engagement Options */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-            >
               {/* Engagement Options */}
               <div>
                 <h3 className="text-xl font-semibold text-[#F5F5F7] mb-6">Engagement options</h3>

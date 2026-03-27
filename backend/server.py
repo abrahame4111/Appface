@@ -4,6 +4,8 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
+import asyncio
+import resend
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
 from typing import List, Optional
@@ -18,6 +20,11 @@ load_dotenv(ROOT_DIR / '.env')
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
+
+# Resend configuration
+resend.api_key = os.environ.get('RESEND_API_KEY')
+SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
+RECIPIENT_EMAIL = os.environ.get('RECIPIENT_EMAIL', 'ceo@appface.in')
 
 # Create the main app without a prefix
 app = FastAPI()
@@ -94,14 +101,51 @@ async def get_status_checks():
 # Contact Form Endpoints
 @api_router.post("/contact", response_model=ContactSubmission, status_code=201)
 async def submit_contact(input: ContactSubmissionCreate):
-    """Submit a contact form message"""
+    """Submit a contact form message and send email notification"""
     contact_dict = input.model_dump()
     contact_obj = ContactSubmission(**contact_dict)
     
     doc = contact_obj.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     
+    # Save to database
     await db.contact_submissions.insert_one(doc)
+    
+    # Send email notification
+    try:
+        html_content = f"""
+        <html>
+        <body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+            <h2 style="color: #2997FF;">New Contact Form Submission</h2>
+            <hr style="border: 1px solid #eee;">
+            <p><strong>Name:</strong> {input.name}</p>
+            <p><strong>Email:</strong> <a href="mailto:{input.email}">{input.email}</a></p>
+            <p><strong>Company:</strong> {input.company or 'Not provided'}</p>
+            <p><strong>Message:</strong></p>
+            <div style="background: #f5f5f5; padding: 15px; border-radius: 8px;">
+                {input.message}
+            </div>
+            <hr style="border: 1px solid #eee; margin-top: 20px;">
+            <p style="color: #666; font-size: 12px;">This email was sent from the Appface Technologies website contact form.</p>
+        </body>
+        </html>
+        """
+        
+        params = {
+            "from": SENDER_EMAIL,
+            "to": [RECIPIENT_EMAIL],
+            "subject": f"New Contact: {input.name} - Appface Website",
+            "html": html_content,
+            "reply_to": input.email
+        }
+        
+        # Run sync SDK in thread to keep FastAPI non-blocking
+        await asyncio.to_thread(resend.Emails.send, params)
+        logger.info(f"Email notification sent for contact from {input.email}")
+    except Exception as e:
+        logger.error(f"Failed to send email notification: {str(e)}")
+        # Don't raise exception - still return success since data was saved
+    
     return contact_obj
 
 @api_router.get("/contact", response_model=List[ContactSubmission])
