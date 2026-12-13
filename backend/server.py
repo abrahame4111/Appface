@@ -1,10 +1,12 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, Depends, Security
+from fastapi.security import APIKeyHeader
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 import asyncio
+import secrets
 import resend
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
@@ -148,7 +150,15 @@ async def submit_contact(input: ContactSubmissionCreate):
     
     return contact_obj
 
-@api_router.get("/contact", response_model=List[ContactSubmission])
+admin_key_header = APIKeyHeader(name="X-Admin-Key", auto_error=False)
+
+def require_admin(key: Optional[str] = Security(admin_key_header)):
+    """Allow the request only if X-Admin-Key matches ADMIN_API_KEY. Denies all if unset."""
+    expected = os.environ.get('ADMIN_API_KEY')
+    if not expected or not key or not secrets.compare_digest(key.encode(), expected.encode()):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+@api_router.get("/contact", response_model=List[ContactSubmission], dependencies=[Depends(require_admin)])
 async def get_contacts():
     """Get all contact submissions (for admin purposes)"""
     contacts = await db.contact_submissions.find({}, {"_id": 0}).to_list(1000)
